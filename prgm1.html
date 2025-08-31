@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FSD Lab Program1 Simple Image Gallery Filter</title>
+    <style>
+        .gallery img {
+            width: 200px;
+            margin: 10px;
+            display: inline-block;
+        }
+        button {
+            margin: 5px;
+            padding: 8px 15px;
+            cursor: pointer;
+        }
+        button.active {
+            background: #4CAF50;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    
+    <h1><center>Cambridge Institute of Technology</center></h1>
+    <h2><center>Information Science and Engineering Department</center></h2>
+    <h3>1. Develop the javascript program to perform filter operation on image gallery.</h3>
+    <p>FSD Lab Program 1</p><div>
+        <button class="active" onclick="filter('all')">All</button>
+        <button onclick="filter('nature')">Nature</button>
+        <button onclick="filter('animals')">Animals</button>
+        <button onclick="filter('people')">People</button>
+    </div>
+
+    <div class="gallery">
+        <img src="image/nature1.jpeg" data-tags="nature">
+        <img src="image/animal.jpeg" data-tags="animals">
+        <img src="image/person1.jpeg" data-tags="people">
+        <img src="image/nature2.jpeg" data-tags="nature">
+        <img src="image/animal2.jpeg" data-tags="animals">
+        <img src="image/person2.jpeg" data-tags="people">
+    </div>
+
+    <script>
+        function filter(tag) {
+            // Update active button
+            document.querySelectorAll('button').forEach(btn => {
+                btn.classList.toggle('active', btn.textContent.toLowerCase() === tag || (tag === 'all' && btn.textContent === 'All'));
+            });
+
+            // Filter images
+            document.querySelectorAll('.gallery img').forEach(img => {
+                img.style.display = (tag === 'all' || img.dataset.tags.includes(tag)) ? 'inline-block' : 'none';
+            });
+        }
+    </script>
+</body>
+</html>
